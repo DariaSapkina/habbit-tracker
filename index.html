@@ -12,8 +12,8 @@
     />
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
-  <body>
-    <div class="app">
+  <body class="app">
+    <div class="app__wrapper">
       <div class="app__panel">
         <img
           class="app__logo"
@@ -22,7 +22,7 @@
         />
         <nav class="menu">
           <div class="menu__list"></div>
-          <button class="menu__add-btn">
+          <button class="menu__add-btn" onclick="openPopUp()">
             <img src="./images/add.svg" alt="Добавить привычку" />
           </button>
         </nav>
@@ -57,13 +57,68 @@
                   src="./images/comment.svg"
                   alt="Комментарий"
                 />
-                <button class="new-habbit__comment-add" type="submit">
+                <button class="new-habbit__comment-add button" type="submit">
                   Готово
                 </button>
               </form>
             </div>
           </div>
         </main>
+      </div>
+    </div>
+    <div class="app__popUp app__popUp-hidden">
+      <div class="app__popUp-wrapper popUp">
+        <div class="popUp__window">
+          <h1 class="popUp__title">Новая привычка</h1>
+          <button class="popUp__close-btn" onclick="closePopUp()">
+            <img src="./images/cross.svg" alt="Закыть всплывающее окно" />
+          </button>
+          <div class="popUp__icons">
+            <div class="popUp__icons-title">Иконка</div>
+            <div class="popUp__icons-list">
+              <button
+                class="popUp__list-item"
+                select="sport"
+                onclick="selectHabbitIcon(event)"
+              >
+                <img src="./images/sport.svg" alt="" />
+              </button>
+              <button
+                class="popUp__list-item popUp__list-item_active"
+                select="water"
+                onclick="selectHabbitIcon(event)"
+              >
+                <img src="./images/water.svg" alt="" />
+              </button>
+              <button
+                class="popUp__list-item"
+                select="food"
+                onclick="selectHabbitIcon(event)"
+              >
+                <img src="./images//food.svg" alt="" />
+              </button>
+            </div>
+          </div>
+          <form class="popUp__form" onsubmit="addHabbit(event)">
+            <div class="popUp__inputs">
+              <input
+                name="name"
+                type="text"
+                placeholder="Название"
+                class="popUp__input"
+              />
+              <input
+                name="goal"
+                type="text"
+                placeholder="Цель"
+                class="popUp__input"
+              />
+            </div>
+            <button class="popUp__add-habbit button" type="submit">
+              Добавить
+            </button>
+          </form>
+        </div>
       </div>
     </div>
     <script src="./scripts/app.js"></script>
